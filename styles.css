@@ -957,6 +957,148 @@ h1 {
   color: var(--ink);
 }
 
+.exp-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.25rem;
+  margin-block-start: 0.25rem;
+}
+
+.exp-actions .inline-link {
+  margin-block-start: 0;
+  padding-block-start: 0;
+}
+
+/* Native Certificate Verification Modal (<dialog>) */
+.cert-dialog {
+  margin: auto;
+  padding: clamp(1.25rem, 3vw, 1.85rem);
+  inline-size: min(92dvw, 38rem);
+  max-block-size: 90dvh;
+  overflow: auto;
+  background-color: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  box-shadow: 0 24px 64px -16px rgba(0, 0, 0, 0.65);
+}
+
+.cert-dialog:modal {
+  overscroll-behavior: contain;
+}
+
+.cert-dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background-color: rgba(8, 12, 18, 0.72);
+  backdrop-filter: blur(4px);
+}
+
+.cert-dialog-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block-end: 0.9rem;
+  border-block-end: 1px solid var(--line-soft);
+}
+
+.cert-dialog-head h1 {
+  font-size: clamp(1.2rem, 1.05rem + 0.6vw, 1.5rem);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.dialog-close {
+  min-inline-size: 4.5rem;
+  min-block-size: 2.35rem;
+  padding: 0.35rem 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background-color: var(--surface-alt);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.dialog-close:hover {
+  border-color: var(--accent);
+}
+
+.cert-dialog-body {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 1.25rem 1.5rem;
+  align-items: center;
+  margin-block: 1.25rem;
+}
+
+.cert-qr-box {
+  background-color: #FFFFFF;
+  padding: 0.5rem;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  inline-size: fit-content;
+  margin-inline: auto;
+}
+
+.cert-qr-box img {
+  inline-size: 11.5rem;
+  block-size: auto;
+  display: block;
+}
+
+.cert-note {
+  font-size: 0.92rem;
+  color: var(--muted);
+}
+
+.cert-details {
+  margin-block: 1rem 0;
+  display: grid;
+  gap: 0.55rem;
+}
+
+.cert-details div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.75rem;
+  font-size: 0.88rem;
+}
+
+.cert-details dt {
+  color: var(--muted);
+  min-inline-size: 5.5rem;
+}
+
+.cert-details dd {
+  margin: 0;
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.cert-dialog-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  padding-block-start: 1rem;
+  border-block-start: 1px solid var(--line-soft);
+}
+
+@media (max-width: 34rem) {
+  .cert-dialog-body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .cert-dialog-actions .btn {
+    flex: 1 1 100%;
+  }
+}
+
 /* ==========================================================================
    About & Interactive Toolbox Marquee
    ========================================================================== */

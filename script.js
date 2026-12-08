@@ -454,7 +454,46 @@ if (
 }
 
 // --------------------------------------------------------------------------
-// 9. Footer Year
+// 9. Infosys Certificate Modal (<dialog> with closedby fallback)
+// --------------------------------------------------------------------------
+const certOpenBtn = document.getElementById("cert-open-btn");
+const certDialog = document.getElementById("cert-dialog");
+
+if (certOpenBtn && certDialog) {
+  certOpenBtn.addEventListener("click", () => {
+    certDialog.showModal();
+  });
+
+  certDialog.addEventListener("close", () => {
+    certDialog.returnValue = "";
+  });
+
+  if (!("closedBy" in HTMLDialogElement.prototype)) {
+    const isOutsideDialog = (event) => {
+      const rect = certDialog.getBoundingClientRect();
+      return (
+        event.clientX < rect.left ||
+        event.clientX > rect.right ||
+        event.clientY < rect.top ||
+        event.clientY > rect.bottom
+      );
+    };
+
+    let pressedOutside = false;
+    certDialog.addEventListener("pointerdown", (event) => {
+      pressedOutside = isOutsideDialog(event);
+    });
+    certDialog.addEventListener("pointerup", (event) => {
+      if (pressedOutside && isOutsideDialog(event)) {
+        certDialog.close();
+      }
+      pressedOutside = false;
+    });
+  }
+}
+
+// --------------------------------------------------------------------------
+// 10. Footer Year
 // --------------------------------------------------------------------------
 const yearEl = document.getElementById("year");
 if (yearEl) {

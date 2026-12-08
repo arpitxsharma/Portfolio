@@ -354,9 +354,44 @@
             <li>Built a Streamlit clinical diagnostic interface with automated Haar Cascade detection and CSV/PDF reporting.</li>
             <li>Validated 100-user concurrency in Apache JMeter with 51.04 req/s throughput and 0.00% error rate.</li>
           </ul>
-          <a href="https://verify.onwingspan.com" class="inline-link" target="_blank" rel="noopener noreferrer">Verify completion certificate</a>
+          <div class="exp-actions">
+            <button type="button" id="cert-open-btn" class="btn btn-card">View &amp; Verify Certificate</button>
+            <a href="assets/Infosys_Springboard_Certificate.pdf" class="inline-link" target="_blank" rel="noopener noreferrer">Open Certificate PDF</a>
+          </div>
         </article>
       </div>
+
+      <dialog id="cert-dialog" class="cert-dialog" closedby="any" aria-labelledby="cert-dialog-title">
+        <div class="cert-dialog-head">
+          <h1 id="cert-dialog-title">Infosys Springboard Certificate</h1>
+          <form method="dialog">
+            <button type="submit" class="dialog-close" autofocus>Close</button>
+          </form>
+        </div>
+
+        <div class="cert-dialog-body">
+          <div class="cert-qr-box">
+            <img src="assets/infosys-qr.png" alt="Infosys Springboard verification QR code for Arpit Sharma" width="258" height="258" loading="lazy">
+          </div>
+
+          <div class="cert-meta">
+            <p class="cert-note">
+              Infosys Wingspan verifies credentials by scanning this signed QR code directly (there is no static URL ID). Scan it with the Wingspan verifier or download the PDF below.
+            </p>
+            <dl class="cert-details">
+              <div><dt>Recipient</dt><dd>Arpit Sharma</dd></div>
+              <div><dt>Program</dt><dd>Internship 6.0 (B1) — DermalScan</dd></div>
+              <div><dt>Duration</dt><dd>Aug 6, 2025 – Oct 10, 2025</dd></div>
+              <div><dt>Issued</dt><dd>Nov 27, 2025 (Ed25519Signature2018)</dd></div>
+            </dl>
+          </div>
+        </div>
+
+        <div class="cert-dialog-actions">
+          <a href="assets/Infosys_Springboard_Certificate.pdf" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">Open Certificate PDF</a>
+          <a href="https://verify.onwingspan.com/" class="btn btn-primary" target="_blank" rel="noopener noreferrer">Open Wingspan Verifier</a>
+        </div>
+      </dialog>
     </section>
 
     <!-- ==================== ABOUT, TOOLBOX & BEYOND CODE ==================== -->
