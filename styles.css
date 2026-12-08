@@ -675,10 +675,10 @@ h1 {
 
 .projects-stack {
   display: grid;
-  gap: 2.25rem;
+  gap: 3.25rem;
   max-inline-size: 54rem;
   margin-inline: auto;
-  padding-block-end: 2rem;
+  padding-block-end: 3rem;
 }
 
 .project-card {
@@ -693,10 +693,10 @@ h1 {
   transition: border-color 0.2s ease;
 }
 
-@media (min-width: 48rem) and (min-height: 44rem) {
+@media (min-width: 40rem) {
   .project-card {
     position: sticky;
-    inset-block-start: calc(5.25rem + var(--stack-index, 0) * 1.15rem);
+    inset-block-start: calc(4.9rem + var(--stack-index, 0) * 1rem);
   }
 }
 
@@ -708,22 +708,34 @@ h1 {
 
 @media (prefers-reduced-motion: no-preference) {
   @supports ((animation-timeline: view()) and (animation-range: entry)) {
-    @keyframes project-scroll-enter {
-      entry 0% {
-        opacity: 0.35;
-        transform: translateY(28px) scale(0.96);
+    @keyframes project-card-enter {
+      from {
+        transform: translateY(44px) scale(0.94);
       }
-      entry 75%,
-      exit 0%,
-      exit 100% {
-        opacity: 1;
+      to {
         transform: translateY(0) scale(1);
       }
     }
 
+    @keyframes project-content-fade {
+      from {
+        opacity: 0.2;
+      }
+      to {
+        opacity: 1;
+      }
+    }
+
     .project-card {
-      animation: project-scroll-enter auto linear both;
+      animation: project-card-enter auto ease-out both;
       animation-timeline: view();
+      animation-range: entry 0% entry 55%;
+    }
+
+    .project-card .project-main {
+      animation: project-content-fade auto ease-out both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 55%;
     }
   }
 }

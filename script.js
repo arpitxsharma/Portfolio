@@ -439,9 +439,12 @@ if (
   const projectScrollObserver = new IntersectionObserver(
     (entries) => {
       entries.forEach((entry) => {
-        const ratio = Math.min(1, entry.intersectionRatio / 0.35);
-        entry.target.style.opacity = String(0.35 + ratio * 0.65);
-        entry.target.style.transform = `translateY(${(1 - ratio) * 20}px) scale(${0.96 + ratio * 0.04})`;
+        const ratio = Math.min(1, entry.intersectionRatio / 0.45);
+        entry.target.style.transform = `translateY(${(1 - ratio) * 44}px) scale(${0.94 + ratio * 0.06})`;
+        const main = entry.target.querySelector(".project-main");
+        if (main) {
+          main.style.opacity = String(0.2 + ratio * 0.8);
+        }
       });
     },
     { threshold: Array.from({ length: 21 }, (_, i) => i / 20) }
